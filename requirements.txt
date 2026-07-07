@@ -1,0 +1,10 @@
+google-cloud-storage
+google-cloud-bigquery
+pandas
+pyarrow
+openpyxl
+xlrd>=2.0.1
+python-dotenv
+dbt-core
+dbt-bigquery
+apache-airflow

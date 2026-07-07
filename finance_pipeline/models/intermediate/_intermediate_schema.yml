@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_ibkr__monthly_portfolio
+    description: "Monthly portfolio value aggregated from IBKR open positions"
+    columns:
+      - name: statement_date
+        tests:
+          - not_null
+          - unique
+      - name: portfolio_value_raw
+        tests:
+          - not_null
+
+  - name: int_ing__monthly_cashflow
+    description: "Monthly income and expense totals from ING"
+    columns:
+      - name: transaction_month
+        tests:
+          - not_null
+          - unique
+      - name: total_income_eur
+        tests:
+          - not_null
+      - name: total_expense_eur
+        tests:
+          - not_null
+
+  - name: int_ing__monthly_balance
+    description: "Bank balance at end of each month from ING"
+    columns:
+      - name: transaction_month
+        tests:
+          - not_null
+          - unique
+      - name: bank_balance_eur
+        tests:
+          - not_null
+
+  - name: int_ing__spending_by_category
+    description: "Monthly spending grouped by ING categories"
+    columns:
+      - name: transaction_month
+        tests:
+          - not_null
+      - name: category
+        tests:
+          - not_null

@@ -1,0 +1,83 @@
+# models/staging/_staging_schema.yml
+
+version: 2
+
+models:
+  - name: stg_ibkr__open_positions
+    description: "IBKR monthly portfolio snapshots — one row per holding per statement date"
+    columns:
+      - name: symbol
+        description: "Ticker symbol (e.g. VOO, AVUV, BTC.USD-PAXOS)"
+        tests:
+          - not_null
+      - name: statement_date
+        description: "Date the IBKR activity statement was exported"
+        tests:
+          - not_null
+      - name: transaction_date
+        description: "Date of the individual record within the parsed data (equals statement date for position snapshots)"
+        tests:
+          - not_null
+      - name: quantity
+        description: "Number of shares/units held"
+        tests:
+          - not_null
+      - name: value
+        description: "Value of the position"
+        tests:
+          - not_null
+      - name: currency
+        description: "Currency of the position"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['EUR', 'USD', 'CHF', 'GBP']
+      - name: source_system
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ibkr']
+    tests:
+      # No duplicate positions for the same symbol on the same transaction date
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - symbol
+              - transaction_date
+
+  - name: stg_ing__movements
+    description: "ING bank account transactions — one row per transaction"
+    columns:
+      - name: transaction_date
+        description: "Date the individual transaction was posted (from the raw transaction_date column)"
+        tests:
+          - not_null
+      - name: statement_date
+        description: "Date the ING export was produced"
+        tests:
+          - not_null
+      - name: amount_eur
+        description: "Transaction amount in EUR (negative = expense, positive = income)"
+        tests:
+          - not_null
+      - name: balance_after_eur
+        description: "Account balance after this transaction"
+        tests:
+          - not_null
+      - name: category
+        description: "ING transaction category (e.g. Alimentación, Compras)"
+        tests:
+          - not_null
+      - name: transaction_type
+        description: "Derived: income, expense, or neutral"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['income', 'expense', 'neutral']
+      - name: source_system
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['ing']

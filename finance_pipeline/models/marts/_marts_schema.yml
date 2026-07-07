@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: fact_net_worth
+    description: "Monthly net worth combining bank balance and portfolio value"
+    columns:
+      - name: month
+        tests:
+          - not_null
+          - unique
+      - name: net_worth
+        tests:
+          - not_null
+
+  - name: fact_monthly_assets
+    description: "One row per asset per month — positions and cash"
+    columns:
+      - name: month
+        tests:
+          - not_null
+      - name: asset_name
+        tests:
+          - not_null
+      - name: asset_value
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - month
+              - source_system
+              - asset_name
+
+  - name: fact_transactions
+    description: "Every ING transaction enriched with category grouping"
+    columns:
+      - name: transaction_date
+        tests:
+          - not_null
+      - name: amount_eur
+        tests:
+          - not_null
+      - name: category_group
+        tests:
+          - not_null
+
+  - name: fact_monthly_cashflow
+    description: "Monthly income vs expense summary"
+    columns:
+      - name: transaction_month
+        tests:
+          - not_null
+          - unique
+
+  - name: fact_spending_by_category
+    description: "Monthly spending broken down by ING categories"
+    columns:
+      - name: transaction_month
+        tests:
+          - not_null
+      - name: category
+        tests:
+          - not_null
+
+  - name: dim_institution
+    description: "Reference table of financial institutions"
+    columns:
+      - name: institution_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_category
+    description: "ING spending categories with grouping"
+    columns:
+      - name: category
+        tests:
+          - not_null
+      - name: subcategory
+        tests:
+          - not_null

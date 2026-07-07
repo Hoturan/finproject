@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: finance_raw
+    dataset: finance_raw
+    project: "{{ env_var('GCS_PROJECT_ID') }}"
+    description: "Raw data loaded from GCS Parquet files. All columns are stored as STRING."
+    tables:
+      - name: ibkr_open_positions_raw
+        description: "IBKR monthly open positions snapshot. All columns are STRING. Includes transaction_date (the date of the individual record) and statement_date (when the export was produced)."
+      - name: ing_movements_raw
+        description: "ING bank account transactions. All columns are STRING. Includes transaction_date (date of the individual transaction) and statement_date (when the export was produced)."
+      - name: exchange_rates_raw
+        description: "Exchange rates from the Frankfurter API. All columns are STRING. Includes transaction_date (the date of the rate record) and statement_date (when the load was performed)."

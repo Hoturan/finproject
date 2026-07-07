@@ -1,0 +1,35 @@
+# Credentials & keys
+keys/
+*.json
+.env
+
+# Local data (contains personal financial info)
+exports/
+exports/inbox/
+exports/archived/
+exports/staging/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+target/
+dbt_packages/
+finance_pipeline/target/
+finance_pipeline/dbt_packages/
+finance_pipeline/logs/
+
+# Airflow
+airflow/logs/
+airflow/db/
+
+# Logs
+finance_pipeline/logs/
+airflow/logs/
+logs/
+*.log
+
+# VS Code settings
+.vscode/
